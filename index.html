@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Concise study guide for Energy Management: 5 units, topics, formulas, and exam questions.">
+<title>Energy Management — Complete Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #09080f;
+  --bg2: #0f0d1a;
+  --bg3: #15121f;
+  --bg4: #1c1828;
+  --card: #131020;
+  --border: rgba(139,92,246,0.15);
+  --border2: rgba(139,92,246,0.3);
+  --p: #8b5cf6;
+  --p2: #a78bfa;
+  --p3: #c4b5fd;
+  --p4: #ede9fe;
+  --gold: #f59e0b;
+  --teal: #2dd4bf;
+  --rose: #fb7185;
+  --text: #e2dff8;
+  --muted: #8b85aa;
+  --faint: #3d3860;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'DM Mono', monospace;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: default;
+}
+::selection { background: rgba(139,92,246,0.35); }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--p); border-radius: 2px; }
+
+/* Accessibility: skip-to-content link (visible on focus) */
+.skip-link{position:fixed;left:-9999px;top:auto;background:#111;color:#fff;padding:8px 12px;border-radius:6px;z-index:9999}
+.skip-link:focus{left:1rem;top:1rem}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem; height: 52px;
+  background: rgba(9,8,15,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-brand {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--p2);
+}
+.nav-links { display: flex; gap: 0; }
+.nav-link {
+  font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--muted); padding: 6px 14px; border-radius: 4px;
+  cursor: pointer; transition: color 0.2s, background 0.2s;
+  text-decoration: none;
+}
+.nav-link:hover, .nav-link.active { color: var(--p2); background: rgba(139,92,246,0.1); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 6rem 2rem 4rem;
+  position: relative; overflow: hidden;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(139,92,246,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,92,246,0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+}
+.hero-glow {
+  position: absolute; width: 700px; height: 700px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(109,40,217,0.18) 0%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 1; max-width: 860px; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--p); border: 1px solid var(--border2);
+  padding: 6px 18px; border-radius: 2px; margin-bottom: 2.5rem;
+}
+.hero-eyebrow span { width: 6px; height: 6px; border-radius: 50%; background: var(--p); display: inline-block; }
+.hero-h1 {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: clamp(3.5rem, 9vw, 7.5rem); line-height: 0.9;
+  color: #fff; margin-bottom: 1.5rem;
+  text-transform: uppercase; letter-spacing: -2px;
+}
+.hero-h1 .accent { color: var(--p2); font-family: 'Instrument Serif', serif; font-style: italic; text-transform: none; letter-spacing: -1px; }
+.hero-sub {
+  font-size: 0.88rem; color: var(--muted); max-width: 520px; margin: 0 auto 3.5rem;
+  line-height: 1.9; font-weight: 300;
+}
+.hero-stats {
+  display: flex; gap: 0; margin-bottom: 3.5rem;
+  border: 1px solid var(--border2); border-radius: 2px; overflow: hidden;
+  display: inline-flex;
+}
+.hstat {
+  padding: 1rem 2.5rem; text-align: center;
+  border-right: 1px solid var(--border2);
+}
+.hstat:last-child { border-right: none; }
+.hstat-num {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 2rem; color: white; display: block;
+}
+.hstat-lbl { font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.unit-buttons { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.ubtn {
+  font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+  padding: 10px 20px; border: 1px solid var(--border2); border-radius: 2px;
+  background: transparent; color: var(--p3); cursor: pointer;
+  transition: all 0.2s; font-family: 'DM Mono', monospace;
+}
+.ubtn:hover { background: var(--p); border-color: var(--p); color: white; }
+
+/* ── SECTIONS ── */
+.unit-section {
+  padding: 6rem 0;
+  border-top: 1px solid var(--border);
+  position: relative;
+}
+.unit-section:nth-child(even) { background: var(--bg2); }
+
+.sec-inner { max-width: 1280px; margin: 0 auto; padding: 0 2.5rem; }
+
+.unit-label-row {
+  display: flex; align-items: flex-start; gap: 2rem;
+  margin-bottom: 4rem;
+}
+.unit-big-num {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 9rem;
+  line-height: 1; color: transparent;
+  -webkit-text-stroke: 1px var(--faint);
+  flex-shrink: 0; user-select: none; margin-top: -1rem;
+}
+.unit-meta { padding-top: 0.5rem; }
+.unit-tag {
+  display: inline-block; font-size: 0.6rem; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--p); border: 1px solid var(--border2);
+  padding: 3px 10px; border-radius: 2px; margin-bottom: 8px;
+}
+.unit-title {
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: clamp(1.8rem, 3vw, 2.8rem); color: white;
+  line-height: 1.1; margin-bottom: 8px;
+}
+.unit-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.8; max-width: 600px; }
+
+/* ── TOPICS GRID ── */
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 3rem;
+}
+.topic-tile {
+  background: var(--card);
+  padding: 1.75rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  position: relative;
+}
+.topic-tile:hover { background: var(--bg3); }
+.topic-tile.open { background: var(--bg4); }
+.tile-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 0.75rem; }
+.tile-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+.tile-name {
+  font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+  color: white; line-height: 1.3; flex: 1;
+}
+.tile-imp {
+  font-size: 0.6rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--gold); border: 1px solid rgba(245,158,11,0.3);
+  padding: 2px 6px; border-radius: 2px; flex-shrink: 0; margin-top: 3px;
+}
+.tile-brief { font-size: 0.8rem; color: var(--muted); line-height: 1.7; }
+.tile-arrow {
+  position: absolute; right: 1.5rem; top: 1.75rem;
+  font-size: 1rem; color: var(--faint); transition: transform 0.2s, color 0.2s;
+}
+.topic-tile.open .tile-arrow { transform: rotate(180deg); color: var(--p); }
+.tile-detail {
+  display: none; margin-top: 1.25rem;
+  padding-top: 1.25rem; border-top: 1px solid var(--border);
+}
+.topic-tile.open .tile-detail { display: block; }
+.detail-head {
+  font-size: 0.6rem; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--p); margin-bottom: 0.75rem;
+}
+.kp-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1.25rem; }
+.kp {
+  font-size: 0.8rem; color: var(--text); line-height: 1.65;
+  padding-left: 14px; position: relative;
+}
+.kp::before {
+  content: ''; position: absolute; left: 0; top: 8px;
+  width: 4px; height: 4px; border-radius: 50%; background: var(--p);
+}
+.formula-block {
+  background: rgba(139,92,246,0.06);
+  border: 1px solid var(--border2);
+  border-radius: 4px; padding: 1rem 1.1rem;
+}
+.formula-head { font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+.formula-code { font-size: 0.78rem; color: var(--p3); line-height: 1.8; white-space: pre-wrap; }
+
+/* ── EXAM BOX ── */
+.exam-box {
+  background: linear-gradient(135deg, rgba(139,92,246,0.08), rgba(109,40,217,0.04));
+  border: 1px solid var(--border2);
+  border-radius: 4px; padding: 2rem;
+}
+.exam-box-title {
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: 1.1rem; color: var(--p2); margin-bottom: 1.25rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.exam-qs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+.eq {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--border);
+  border-radius: 4px; padding: 0.9rem 1rem;
+  font-size: 0.8rem; color: var(--text); line-height: 1.65;
+  display: flex; gap: 8px;
+}
+.eq-stars { color: var(--gold); flex-shrink: 0; font-size: 0.75rem; margin-top: 1px; }
+
+/* ── SEARCH ── */
+.search-bar-wrap {
+  max-width: 560px; margin: 3rem auto 0;
+  position: relative;
+}
+.search-bar {
+  width: 100%; padding: 14px 20px 14px 48px;
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: 2px; color: var(--text);
+  font-family: 'DM Mono', monospace; font-size: 0.85rem;
+  outline: none; transition: border-color 0.2s;
+}
+.search-bar:focus { border-color: var(--p); }
+.search-icon {
+  position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+  color: var(--muted); font-size: 1rem; pointer-events: none;
+}
+.search-results {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 200;
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: 4px; overflow: hidden; display: none;
+  max-height: 420px; overflow-y: auto;
+}
+.search-result-item {
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background 0.15s;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.search-result-item:hover { background: var(--bg4); }
+.search-result-item:last-child { border-bottom: none; }
+.sri-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+.sri-info { flex: 1; }
+.sri-name { font-size: 0.82rem; color: white; font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 2px; }
+.sri-unit { font-size: 0.68rem; color: var(--p); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+.sri-brief { font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+.no-results { padding: 2rem; text-align: center; color: var(--muted); font-size: 0.82rem; }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border); padding: 3rem 2.5rem;
+  text-align: center;
+}
+.footer-brand { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2rem; color: var(--faint); letter-spacing: -1px; margin-bottom: 0.5rem; }
+.footer-sub { font-size: 0.75rem; color: var(--muted); line-height: 2; }
+.footer-heart { color: var(--p2); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(32px); } to { opacity:1; transform:translateY(0); } }
+@keyframes pulse { 0%,100% { opacity:0.6; } 50% { opacity:1; } }
+.hero-inner > * { animation: fadeUp 0.7s ease both; }
+.hero-eyebrow { animation-delay: 0.1s; }
+.hero-h1 { animation-delay: 0.2s; }
+.hero-sub { animation-delay: 0.3s; }
+.hero-stats { animation-delay: 0.4s; }
+.unit-buttons { animation-delay: 0.5s; }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media(max-width: 768px) {
+  nav { padding: 0 1rem; }
+  .nav-links { display: none; }
+  .hero { padding: 5rem 1rem 3rem; }
+  .hero-h1 { font-size: clamp(2.8rem, 13vw, 4.8rem); }
+  .hero-sub { max-width: 100%; font-size: 0.95rem; }
+  .hero-stats { flex-wrap: wrap; justify-content: center; }
+  .hstat { width: 100%; text-align: center; padding: 0.75rem 1rem; border-right: none; border-bottom: 1px solid var(--border); }
+  .hstat:last-child { border-bottom: none; }
+  .unit-buttons { flex-direction: column; gap: 0.75rem; width: 100%; }
+  .ubtn { width: 100%; max-width: 100%; }
+  .search-bar-wrap { width: 100%; max-width: 100%; margin: 2rem auto 0; padding: 0 0.5rem; }
+  .search-bar { padding: 14px 16px 14px 44px; }
+  .topics-grid { grid-template-columns: 1fr; }
+  .topic-tile { padding: 1.4rem; }
+  .unit-label-row { flex-direction: column; gap: 1.5rem; }
+  .unit-big-num { font-size: 5.5rem; margin-top: 0; }
+  .unit-desc { max-width: 100%; }
+  .exam-box { padding: 1.5rem; }
+  .exam-qs-grid { grid-template-columns: 1fr; }
+  .footer { padding: 2rem 1rem; }
+  .skip-link:focus { left: 0.75rem; top: 0.75rem; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav>
+  <div class="nav-brand">⚡ Energy Mgmt</div>
+  <div class="nav-links">
+    <a class="nav-link" href="#u1">I</a>
+    <a class="nav-link" href="#u2">II</a>
+    <a class="nav-link" href="#u3">III</a>
+    <a class="nav-link" href="#u4">IV</a>
+    <a class="nav-link" href="#u5">V</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="main">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><span></span> Open Elective IV &nbsp;·&nbsp; Exam Ready <span></span></div>
+    <h1 class="hero-h1">Energy<br><span class="accent">Management</span><br>Study Guide</h1>
+    <p class="hero-sub">5 units · 40+ topics · har formula · expected questions · sab ek jagah. Padho, samjho, pass ho. 🎯</p>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-num">5</span><span class="hstat-lbl">Units</span></div>
+      <div class="hstat"><span class="hstat-num">40+</span><span class="hstat-lbl">Topics</span></div>
+      <div class="hstat"><span class="hstat-num">25+</span><span class="hstat-lbl">Formulas</span></div>
+      <div class="hstat"><span class="hstat-num">30+</span><span class="hstat-lbl">Exam Qs</span></div>
+    </div>
+    <div class="unit-buttons">
+      <button class="ubtn" onclick="location.href='#u1'">I — Overview</button>
+      <button class="ubtn" onclick="location.href='#u2'">II — Global Energy</button>
+      <button class="ubtn" onclick="location.href='#u3'">III — Energy Audit</button>
+      <button class="ubtn" onclick="location.href='#u4'">IV — Metering</button>
+      <button class="ubtn" onclick="location.href='#u5'">V — DSM</button>
+    </div>
+    <div class="search-bar-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-bar" type="text" placeholder="Search topics, formulas, concepts..." id="searchInput" autocomplete="off">
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENT RENDERED BY JS -->
+<div id="app"></div>
+
+<footer>
+  <div class="footer-brand">EM</div>
+  <div class="footer-sub">
+    Energy Management &nbsp;·&nbsp; Open Elective IV &nbsp;·&nbsp; 5 Units<br>
+    Made with <span class="footer-heart">♥</span> &nbsp;·&nbsp; <strong style="color:var(--p2)">Best of luck bhai! You got this 💪</strong>
+  </div>
+</footer>
+
+<script>
+const DATA = [
+{
+  id:'u1', num:'I', title:'Overview of Energy Management',
+  desc:'History · Forecasting · Limitations · Renewables · Load management · DSM basics · Distribution · STLF',
+  topics:[
+    { icon:'📜', name:'History of Energy Management',
+      brief:'1973 Arab oil crisis ne duniya ko energy management sikhaya. Prices 4x ho gayi. India: Energy Conservation Act 2001, BEE established.',
+      points:['Pre-1973: Koi formal energy management nahi — energy cheap thi','1973 Oil Crisis: Arab embargo → prices $3→$12/barrel, world shocked','1980s: Industrial energy management programs start hue globally','India 2001: Energy Conservation Act → BEE (Bureau of Energy Efficiency) bana','2000s–now: Smart grids, IoT monitoring, AI-driven forecasting'],
+      formula:null },
+    { icon:'📊', name:'Energy Forecasting',
+      brief:'Future mein kitni bijli lagegi — predict karna. New power plants ki zaroorat hai ya nahi — forecasting se decide hota hai.',
+      points:['Short-term (STLF): Next 1 hr to 1 week — grid operators ke liye daily use','Medium-term: Hafte/mahine — utility planning, maintenance scheduling','Long-term: 1–20 saal — infra investment, new plant decisions','Factors: Temperature, season, day type, holidays, historical data','Methods: Statistical regression, time-series, ANN — most accurate'],
+      formula:'Regression: Y = a + bX₁ + cX₂ + ...\nMAPE = (1/n) × Σ|Actual - Forecast| / Actual × 100%\nGood forecast: MAPE < 2%' },
+    { icon:'⚠️', name:'Limitations of Energy Resources', imp:true,
+      brief:'Coal, oil, gas — finite hain, polluting hain. Kisi bhi din khatam ho sakte hain. Geopolitical risk bhi hai.',
+      points:['Coal: ~200 saal reserves, Oil: ~50 saal, Natural Gas: ~60 saal','CO₂ emissions → Greenhouse effect → Global warming → Climate change','India oil import bill: ₹8+ lakh crore annually — huge forex drain','Mining: Land destruction, water pollution, health hazards for workers','Geopolitical risk: Wars/sanctions → supply disruption (Russia-Ukraine 2022)'],
+      formula:'R/P Ratio = Total Reserves / Annual Production (years left)\nCoal R/P ≈ 200 yrs, Oil ≈ 50 yrs, Gas ≈ 60 yrs' },
+    { icon:'🌱', name:'Renewable Energy Resources',
+      brief:'Nature replenish karta hai — kabhi khatam nahi hote. Solar, wind, hydro, biomass — clean aur infinite.',
+      points:['Solar: PV (direct electricity) + Solar Thermal (heat → electricity)','Wind: Kinetic energy → turbine → generator → electricity','Hydro: Gravity + water flow → turbine (most reliable renewable)','Biomass: Organic waste → biogas/biofuel — carbon neutral','India target: 500 GW renewable by 2030 (70+ GW solar already!)'],
+      formula:null },
+    { icon:'📈', name:'Load Management', imp:true,
+      brief:'Demand din bhar badal ti hai. Peak ke liye extra plants rakhna costly. Load intelligently manage karo.',
+      points:['Peak Clipping: Peak load directly cut — AC band 2 ghante during peak','Valley Filling: Off-peak mein extra load add — EV charging raat ko','Peak Shifting: Load ko peak se raat mein move — same consumption, diff time','Load Factor = Avg Load / Peak Load — higher is better','Higher LF → generators at optimal efficiency → lower cost per kWh'],
+      formula:'Load Factor = Average Load / Peak Load\n           = Units consumed / (Peak load × Hours)\nHigher LF → Better utilization → Lower cost per unit' },
+    { icon:'⚡', name:'Energy Management',
+      brief:'Energy ko efficiently use karo — waste zero karo, same output lo. Policy + Technology + Behavior ka combination.',
+      points:['Definition: Judicious and effective use of energy to maximize profit','Energy Manager: BEE certified professional — mandatory in large industries','ISO 50001: Energy Management System framework for continuous improvement','EnPI (Energy Performance Indicator): Measure, monitor, improve karo','India: PAT scheme — Perform Achieve Trade for large consumers'],
+      formula:'SEC = Energy used / Production output\nEPI = Actual SEC / Target SEC\nEPI < 1 → Performing better than target ✓' },
+    { icon:'🔌', name:'Energy Conservation in Distribution System',
+      brief:'India mein ~20% energy distribution mein waste (I²R losses). Resistance → heat loss. Solutions available hain.',
+      points:['I²R losses: P_loss = I² × R — current double → losses 4 guna!','Power factor improvement: Low PF → high current → more losses','Conductor sizing: Larger cross-section → lower resistance → less loss','Voltage optimization: Higher V → lower I for same power → less loss','India average: ~80% distribution efficiency (20% losses)'],
+      formula:'P_loss = I² × R  (Copper / I²R losses)\nDistribution Efficiency = (P_delivered / P_sent) × 100%\nIndia average: ~80% (20% losses)' },
+    { icon:'🤖', name:'Short-Term Load Forecasting (STLF)', imp:true,
+      brief:'Decentralized grids ke liye critical. Local grid khud decide karta hai — solar se lena, battery use, ya grid se lena.',
+      points:['Time horizon: Next 1 hour to 1 week (short-term)','ANN (Artificial Neural Networks): Most accurate — learns historical patterns','Similar-day method: "Pichle saal aaj ke din itna load tha"','Factors: Temperature, humidity, day type, special events, season','Applications: Unit commitment, economic dispatch, maintenance scheduling'],
+      formula:'MAPE = (1/n) × Σ|Actual - Forecast| / Actual × 100%\nGood STLF: MAPE < 2%\nANN: Input → Hidden layers → Output (load prediction)' }
+  ],
+  examQs:[
+    {s:'★★', q:'History of energy management — 1973 crisis se aaj tak timeline ke saath explain karo.'},
+    {s:'★★', q:'Load management techniques — Peak Clipping, Valley Filling, Peak Shifting diagrams ke saath.'},
+    {s:'★★', q:'STLF kya hai? Decentralized load management ke liye methods aur factors explain karo.'},
+    {s:'★', q:'Limitations of conventional energy resources aur renewable energy ki necessity.'},
+    {s:'★', q:'Distribution system mein energy conservation. I²R loss formula derive karo.'}
+  ]
+},
+{
+  id:'u2', num:'II', title:'Energy Situation & Global Sources',
+  desc:'World consumption · Firewood crisis · Indian sources · Solar · Wind · Wave · Tidal · OTEC · Superconductors',
+  topics:[
+    { icon:'🌍', name:'World Energy Consumption',
+      brief:'80% world energy fossil fuels se. USA highest per capita. China highest total. India 3rd largest, low per capita.',
+      points:['USA: Highest per capita (~300 GJ/person/yr) — 5% population, 25% consumption','China: Highest total (coal dominant), massive industrial growth','India: 3rd largest total, very low per capita — still developing rapidly','Fossil fuels: Coal 27%, Oil 31%, Gas 23% = 81% of global primary energy','Renewable share: Growing fast — solar+wind now 12% and rising'],
+      formula:'Energy Intensity = Total Energy Used / GDP\nLower = More efficient economy\nIndia: GDP growing faster than energy → improving' },
+    { icon:'🪵', name:'Firewood Crisis', imp:true,
+      brief:'Africa aur South Asia mein 40–90% energy firewood se. Women 4–6 hrs daily wood collect. Serious socioeconomic + environmental problem.',
+      points:['Deforestation: 15 million hectares/year due to wood harvesting globally','Soil erosion → floods, landslides, desertification — long-term land damage','Indoor smoke: Respiratory diseases — 3.8 million deaths/year globally!','Time poverty: Girls miss school, women lose earning time collecting wood','India: Ujjwala Yojana — 9 crore BPL families ko free LPG connection'],
+      formula:null },
+    { icon:'☀️', name:'Solar Energy Types & Working', imp:true,
+      brief:'PV (seedha electricity) aur Solar Thermal (heat phir electricity). India ke liye ideal — 300+ sunny days!',
+      points:['PV: Silicon cells → photons hit → electrons move → DC → Inverter → AC','Solar Thermal Flat Plate: Low temp (60–80°C) for domestic water heating','CSP: Mirrors → concentrate heat → steam → turbine → electricity','India solar irradiance: 4–7 kWh/m²/day — excellent solar resource','India installed: 70+ GW solar PV (2024), target 280 GW by 2030'],
+      formula:'P_solar = η × A × G\nη = efficiency, A = area (m²), G = irradiance (W/m²)\nTypical Si cell efficiency: 15–22%\nFill Factor = P_max / (V_oc × I_sc)' },
+    { icon:'💨', name:'Wind Energy & Induction Generator', imp:true,
+      brief:'Wind kinetic energy → turbine blades → gearbox → induction generator → electricity. Robust, no brushes, grid-connected.',
+      points:['Cut-in: 3–4 m/s, Rated: 12–15 m/s, Cut-out: 25 m/s (safety shutdown)','Induction generator: Squirrel cage type — no brushes, low maintenance','Works above synchronous speed — takes reactive power from grid','India: 4th globally — 44+ GW installed, Gujarat aur Tamil Nadu lead','Offshore wind: 40–50% capacity factor vs 25–35% onshore'],
+      formula:'P_wind = ½ × ρ × A × V³\nρ = 1.225 kg/m³, A = π r² (swept area)\nBetz limit: Max 16/27 ≈ 59.3% extractable from wind' },
+    { icon:'🌊', name:'Wave Energy',
+      brief:'Hawa se ocean surface waves banti hain. OWC (Oscillating Water Column) most common extraction method.',
+      points:['OWC: Wave enters chamber → air compress → air turbine (Wells turbine)','Wells turbine: Rotates same direction regardless of air flow direction','Pelamis device: Snake-like floating structure — joints flex = power','Advantage: 7517 km Indian coastline — huge potential','Disadvantage: Irregular, harsh marine environment, expensive maintenance'],
+      formula:'Wave Power per unit width = ρg²H²sT / (32π)\nH_s = significant wave height, T = wave period' },
+    { icon:'🌙', name:'Tidal Energy',
+      brief:'Moon ki gravity se ocean rise-fall — 100% predictable! Tidal barrage ya stream turbines se electricity.',
+      points:['Tidal barrage: High tide in → turbine → low tide out → turbine again','Bidirectional generation: Ebb + Flood both generate power','100% predictable: Moon schedule known centuries in advance','India: Gulf of Khambhat — 6.1m tidal range — best potential site','Need minimum 5m tidal range for economical generation'],
+      formula:'E_tidal = ½ × ρ × A × R²\nρ = 1025 kg/m³ (seawater), A = basin area\nR = tidal range (m) — need R ≥ 5m' },
+    { icon:'🌡️', name:'OTEC — Ocean Thermal Energy Conversion', imp:true,
+      brief:'Surface warm (~28°C), deep ocean cold (~5°C). Is temperature difference se electricity. 24/7 available, fuel FREE!',
+      points:['Minimum 20°C difference needed (surface vs ~1000m depth)','Closed cycle: Ammonia evaporates (warm) → turbine → condenses (cold)','Open cycle: Seawater evaporates in vacuum → turbine → fresh water byproduct!','Hybrid: Closed + Open combined — more flexible, better output','Available 24/7 — ocean temp consistent unlike solar/wind','Limitation: Only tropical regions (20°N–20°S), very high capital cost'],
+      formula:'Carnot η_max = 1 - T_cold/T_warm (Kelvin)\n= 1 - 278/301 ≈ 7.6% (theoretical max)\nActual OTEC efficiency: ~2–3% (but fuel is FREE!)\nNet power = Gross power - Pump power' },
+    { icon:'⚡', name:'Superconductors in Power Systems',
+      brief:'Below critical temperature: Resistance ZERO → zero transmission losses. Future of power systems!',
+      points:['Normal conductor: R = ρL/A (ρ > 0) → heat loss always','Superconductor: T < Tc → R = 0 → P_loss = 0!','HTS cables: Liquid nitrogen cooling (-196°C), 3–5x more current capacity','SMES: Superconducting Magnetic Energy Storage — millisecond response','FCL: Fault Current Limiter — protects grid during short circuits','Challenge: Cooling cost high; room-temp SC = scientists ka dream'],
+      formula:'Normal: P_loss = I² × R\nSuperconductor: R = 0 → P_loss = 0\nSMES: E = ½ × L × I²\nResponse: Milliseconds (fastest storage)' }
+  ],
+  examQs:[
+    {s:'★★', q:'OTEC principle, closed cycle, open cycle — neat diagram ke saath. Advantages aur limitations bhi.'},
+    {s:'★★', q:'Wind power generation for large-scale electricity. Induction generator ka role explain karo.'},
+    {s:'★', q:'Tidal energy aur wave energy compare karo — working, advantages, limitations.'},
+    {s:'★', q:'Firewood crisis — developing countries mein effects aur solutions.'},
+    {s:'★', q:'Solar energy types — PV vs Solar Thermal with formulas and applications.'},
+    {s:'★', q:'Superconductors aur power system applications discuss karo.'}
+  ]
+},
+{
+  id:'u3', num:'III', title:'Energy Auditing in Industry',
+  desc:'Audit types · System optimization · Power factor · Preventive maintenance · Process modification · Tariffs',
+  topics:[
+    { icon:'🔍', name:'Classification of Energy Audit', imp:true,
+      brief:'Energy audit = facility mein energy ka systematic examination. Kahan aa rahi, kahan waste — sab track karo.',
+      points:['Walk-through/Preliminary: Quick 1–2 day visual inspection, no instruments, obvious wastes','Detailed Audit: In-depth measurements, data logging 2–4 weeks, all systems covered','Investment-Grade Audit: Full financial analysis — ROI, NPV, IRR for major projects','Instruments: Power quality analyzer, lux meter, IR thermometer, ultrasonic detector','BEE mandated: Designated Consumers must audit every 3 years — Energy Manager required'],
+      formula:'SPP = Investment Cost / Annual Energy Savings (years)\nROI = Annual Savings / Investment × 100%\nGood measure: Payback < 3 years\nNPV = Σ Cash flows / (1+r)^t' },
+    { icon:'⚙️', name:'System Optimization',
+      brief:'Existing systems ko efficiently operate karo — operating point optimize karo bina major investment ke.',
+      points:['Compressed air: Reduce to minimum needed — 1 bar drop = ~7% energy savings','HVAC: Chillers at 60–80% load most efficient — avoid oversizing','Pump optimization: Use VFD instead of throttling valves for flow control','Boiler: Reduce excess air, maintain optimal steam pressure','Power factor: Keep PF > 0.95 — reduces I²R losses + avoids penalty'],
+      formula:'1 psi pressure drop ≈ 0.5% energy saving (compressed air)\nBoiler: 10°C flue gas ↓ ≈ 1% fuel saving\nPF penalty: Below 0.9 → 1–2% surcharge per 0.01 drop' },
+    { icon:'🔌', name:'Power Factor Improvement', imp:true,
+      brief:'Low PF → extra current → more losses + electricity board penalty. PF ≥ 0.95 target! Capacitors sabse sasta solution.',
+      points:['Inductive loads (motors, transformers) cause lagging power factor','Capacitor banks: Shunt capacitors at load terminals — most common, cheapest','APFC panel: Automatic PF correction — switches capacitors as load changes','Synchronous condenser: Over-excited sync motor — smooth reactive power control','SVC: Thyristor-controlled — fast response for large industrial plants','Utility: PF < 0.9 → penalty; PF > 0.95 → incentive'],
+      formula:'PF = cos φ = kW / kVA\nkVAR = √(kVA² - kW²)\nCapacitor required: Q_c = P × (tan φ₁ - tan φ₂) kVAR\nCurrent reduction: I_new = I_old × (PF_old / PF_new)' },
+    { icon:'🔧', name:'Preventive Maintenance',
+      brief:'Breakdown se pehle maintain karo. Breakdown = production loss + repair cost + energy spike — teena loss ek saath!',
+      points:['Motors: Bearing inspection, winding resistance, megger (insulation) test','Transformers: Oil BDV testing, temperature monitoring, tap changer check','Compressed air: Leak detection quarterly — fix leaks saves 10–30%!','Steam: Trap testing, insulation integrity, condensate recovery check','IR thermography: Find hot spots — overloaded cables, loose connections'],
+      formula:'Motor η = Output (mechanical) / Input (electrical)\nIE1: ~90%, IE2: ~92%, IE3: ~95%, IE4: ~97%\nAnnual savings = (1/η₁ - 1/η₂) × P_load × Hours × Tariff' },
+    { icon:'🏭', name:'Process Modification',
+      brief:'Old process replace karo better technology se. Cogeneration: ek fuel → heat + electricity — double fayda!',
+      points:['VFD (Variable Frequency Drive): Power ∝ N³ → 20% speed drop = 49% less power!','Cogeneration (CHP): Electricity + heat simultaneously from same fuel','Waste heat recovery: Flue gas → economizer → preheat feed water → 5–8% saving','Heat exchangers: Recover heat from hot exhaust or liquid streams','Better furnace: Regenerative burners, better refractory, reduced thermal mass'],
+      formula:'CHP Overall η = (P_elec + Q_heat) / Q_fuel\nNormal plant: ~35% efficient\nCogeneration: 75–85% efficient!\nVFD: Power ∝ N³ → 20% speed ↓ = 48.8% less power' },
+    { icon:'💰', name:'Electricity Tariffs & Off-Peak Tariffs', imp:true,
+      brief:'Alag tariff structures — flat, two-part, three-part, ToU. Off-peak mein cheap rate — load shift karo, bill bachao!',
+      points:['Flat rate: Fixed ₹/kWh — simple, ignores demand pattern, residential','Two-part: Fixed charge (kVA demand) + Energy charge (kWh)','Three-part: Fixed + Maximum Demand charge + Energy charge','ToU (Time-of-Use): Peak hours costly, off-peak cheap — incentivizes shifting','Off-peak types: Night rate (10pm–6am), weekend, seasonal, interruptible tariff'],
+      formula:'Bill = Fixed + (MD × Demand rate) + (kWh × Energy rate)\n     + PF penalty (if PF < 0.9)\n     - PF incentive (if PF > 0.95)\nOff-peak savings: Load × (Peak rate - Off-peak rate) × Hours' }
+  ],
+  examQs:[
+    {s:'★★', q:'Energy audit classify karo — har type ki scope, methodology aur instruments.'},
+    {s:'★★', q:'Power factor improvement — energy conservation mein role. Capacitor size formula derive karo.'},
+    {s:'★', q:'Different electricity tariffs kya hain? Off-peak tariffs examples ke saath explain karo.'},
+    {s:'★', q:'Cogeneration kya hai? Conventional generation se zyada efficient kyun?'},
+    {s:'★', q:'VFD drives energy conservation mein kya role — power-speed relationship derive karo.'}
+  ]
+},
+{
+  id:'u4', num:'IV', title:'Energy Auditing & Metering Methodologies',
+  desc:'Capacity utilization · Technology upgradation · Fine tuning · Energy conservation · Metering case studies',
+  topics:[
+    { icon:'📦', name:'Capacity Utilization', imp:true,
+      brief:'Machine ko full load ke paas chalao — part load pe efficiency bahut kam. "Right-size your equipment!"',
+      points:['Motor at 100%: Design efficiency achieved (e.g. 95%)','Motor at 50%: Efficiency drops 5–10% — iron losses same, copper losses drop','Motor at 25%: Efficiency drops 15–20%! — huge waste, avoid this','Solution: Consolidate loads — run fewer machines at higher loading','Right-sizing: Oversized motors bahut common — audit karo aur replace karo'],
+      formula:'Capacity Utilization = Actual / Max Possible × 100%\nSpecific Energy Consumption = kWh / Units produced\nLower SEC = Better energy performance\nMotor loading = (Input kW / Rated kW) × 100%' },
+    { icon:'🔬', name:'Technology Up-gradation', imp:true,
+      brief:'Old technology replace karo modern se. One-time investment — lifetime savings. Har saal technology improve hoti hai.',
+      points:['Motors: IE1 → IE3/IE4: Same output, 30% more efficient','Lighting: Incandescent → LED: 75–85% less energy, 25x longer life!','Tube light (40W) → LED tube (9W): 77% energy saved per fitting','Pumps+VFD: Fixed speed → Variable speed: 40–60% savings at part load','Transformers: Conventional → Amorphous core: 70% lower core losses'],
+      formula:'Annual savings = (P_old - P_new) × Hours × Tariff (₹)\nTube → LED: (40-9)W × 3000h = 93 kWh/yr per light\nAt ₹8/kWh: ₹744/yr per light saved\nPayback = Extra cost / Annual savings' },
+    { icon:'🎯', name:'Fine Tuning',
+      brief:'Bina major investment ke chhoti adjustments se bada savings. Zero/low cost — inhe pehle implement karo!',
+      points:['Compressed air: 1 bar pressure ↓ = ~7% compressor power saved','Boiler excess air: 1% O₂ ↓ in flue gas = 0.5% fuel saving','Steam leaks: 1mm hole at 7 bar = ~1.5 kW continuous waste — fix now!','Insulation: Any hot surface not insulated = energy waste — check all pipes','Idle motors: No-load running wastes iron losses — install auto-shutoff'],
+      formula:'Compressed air: 1 bar ↓ ≈ 7% power savings\nBoiler: 10°C flue gas temp ↓ ≈ 1% fuel saving\nSteam trap failure: 100–1000 kg steam/hr wasted per trap!' },
+    { icon:'💡', name:'Concept & Methods of Energy Conservation', imp:true,
+      brief:'Conservation = same output, less energy. Waste eliminate karo, efficiency badhao, intelligent use karo.',
+      points:['Conservation ≠ curtailment — same service, less energy input','Hierarchy: Avoid waste → Reduce → Recover waste energy → Renewable','Waste heat recovery: Economizer, recuperator, regenerator types','Cogeneration: 75–85% overall efficiency vs 35% for power plant alone','EMS: Automated monitoring, control, reporting, alerts — modern approach'],
+      formula:'Energy saved % = (E_before - E_after) / E_before × 100%\nSpecific Energy = Total Energy / Production units\nEPI = Actual SEC / Target SEC\nEPI < 1 → Better than target ✓' },
+    { icon:'📡', name:'Metering Methodologies',
+      brief:'"You cannot manage what you cannot measure." Sahi meters → sahi data → tabhi conservation possible.',
+      points:['kWh meter: Total energy consumed — mandatory in every installation','Maximum Demand (MD): Highest kVA in any 15/30-min interval — billing basis','Sub-metering: Department/machine level — find energy hogs in facility','Power quality analyzer: Harmonics, voltage unbalance, flicker, PF','AMR (Automated Meter Reading): Remote real-time data — no manual reader'],
+      formula:'Maximum Demand = Highest kVA in 15/30-min interval\nLoad Factor = Average load / Maximum Demand × 100%\nHigher LF → Flatter curve → Lower MD charges\nSEC = Total kWh / Production units — track monthly!' },
+    { icon:'📋', name:'Case Studies in Energy Auditing',
+      brief:'Real examples se samjho — theory practice mein kaisi lagti hai. Typical findings aur savings.',
+      points:['Textile mill: PF 0.78→0.96 → ₹15 lakh/yr penalty eliminated','Hotel: LED retrofit 500 rooms → 65% lighting energy reduced, 2.1 yr payback','Steel plant: Air pressure 8→6.5 bar → 11% compressor energy saved','Paper mill: Dryer waste heat → preheat process water → 8% steam saved','Common audit findings: Air leaks 15%, lighting waste 20%, idle motors 10%'],
+      formula:'Audit report must include:\n1. Baseline energy consumption\n2. Saving opportunities (ranked by ROI)\n3. Implementation cost + payback\n4. Monitoring & verification plan' }
+  ],
+  examQs:[
+    {s:'★★', q:'Energy conservation ka concept — methods with practical examples aur formulas.'},
+    {s:'★', q:'Capacity utilization kya hai? Part-load pe energy efficiency kaise affect hoti hai?'},
+    {s:'★', q:'Technology upgradation — motors, lighting, drives ke examples ke saath explain karo.'},
+    {s:'★', q:'Metering methodologies in energy auditing — sub-metering kya hai aur kyun important?'},
+    {s:'★', q:'Waste heat recovery methods in industry — types aur energy savings formula.'}
+  ]
+},
+{
+  id:'u5', num:'V', title:'Demand Side Management (DSM)',
+  desc:'Introduction · Concept · Benefits · Techniques · ToD pricing · Load management · Peak clipping · Valley filling · Peak shifting · Strategic conservation',
+  topics:[
+    { icon:'🎛️', name:'Introduction & Concept of DSM', imp:true,
+      brief:'Supply badhane ki jagah demand manage karo. New plant ₹5000 crore — DSM same result ₹500 crore mein. "Cheapest power plant!"',
+      points:['Supply side: Build more plants — slow (10+ years), very expensive','DSM: Manage how consumers use electricity — fast, cheap, clean','Coined by Amory Lovins 1983: "Negawatts" — saved MW = generated MW','Definition: Utility-initiated programs that influence when/how consumers use power','India: UJALA scheme, BEE star labeling, EESL programs, PAT scheme'],
+      formula:'CCE = Annual DSM program cost / Annual kWh saved\nIf CCE < Electricity tariff → DSM is cost-effective!\nAvoided capacity = MW reduced × ₹/MW capital cost avoided' },
+    { icon:'🏆', name:'Benefits of DSM',
+      brief:'Teen sabhi win karte hain: Consumer (bill kam), Utility (investment deferred), Society (environment saved).',
+      points:['Consumer: Lower electricity bills, improved reliability, ToU savings','Utility: Deferred new capacity investment, better asset utilization','Environment: Less generation → less fuel → less CO₂ emissions','Grid: Flatter load curve → generators at optimal efficiency continuously','Economy: Less fuel imports → forex savings → energy security'],
+      formula:null },
+    { icon:'✂️', name:'Peak Clipping', imp:true,
+      brief:'Peak demand directly reduce karo — load curve ka top kaat do. Total consumption bhi kam hota hai (not just shifted).',
+      points:['Direct Load Control (DLC): Utility remotely switches consumer equipment','DLC example: AC compressors, water heaters band — 15–30 min during peak','Interruptible tariff: Industry agrees to shed load during peak — gets cheap rate','Ripple control: Signal through power line → automatically switches loads off','Load curve: Peak flat ho jaata hai — "clipped" look — MW reduction immediate'],
+      formula:'Peak reduction = Original peak - Clipped peak (MW)\nAnnual benefit = Peak reduction × ₹/MW/yr (avoided capacity)\nConsumer: MD charges reduce in bill\nUtility: Avoid buying expensive peaking power' },
+    { icon:'🌙', name:'Valley Filling', imp:true,
+      brief:'Off-peak hours mein extra load add karo. Generator idle mat rakho! Load curve bottom raise hota hai.',
+      points:['Time: Typically 10 PM – 6 AM (off-peak, generation underutilized)','EV charging: Electric vehicles raat ko charge — schedulable, predictable','Thermal storage: Cool building at night (ice) → use cooling during day','Water heating: Geyser raat ko → insulated tank mein store → subah use','Industrial: Batch jobs, cement grinding, aluminum smelting — raat ko schedule','Load curve: Valley (bottom) raise ho jaata hai 🔼 → flatter curve'],
+      formula:'Before: LF = Avg load / Peak load\nAfter valley filling: Avg load ↑ → LF improves\nGenerator utilization ↑ → Cost per kWh ↓\nConsumer: Off-peak rate = 40–60% less than peak rate' },
+    { icon:'🔄', name:'Peak Shifting', imp:true,
+      brief:'Load ko peak hours se off-peak mein move karo. Same total consumption — bas timing change. Flatter load curve.',
+      points:['Washing machine/dishwasher: Timer → raat 11 baje start automatically','Industrial: Shift start time to 2 AM instead of 8 AM — same production','Ice storage: Raat ko ice banao → din mein building cool karo','Irrigation pumps: Raat ko chalao → same water, same energy, different time','ToU tariff is main incentive — higher peak rate → consumer voluntarily shifts'],
+      formula:'Savings = Shifted kW × (Peak rate - Off-peak rate) × Hours\nExample: 10 kW × (₹8 - ₹3) × 4 hrs/day\n= ₹200/day = ₹6000/month!\nROI on timer switch: < 1 week' },
+    { icon:'💸', name:'Time-of-Day (ToD) Pricing', imp:true,
+      brief:'Alag time pe alag electricity rate. Peak mein costly → consumers khud shift karte hain. Market-based DSM!',
+      points:['Static ToD: Fixed peak (6am–10pm) vs off-peak (10pm–6am) — simple','Dynamic pricing: Real-time prices sent to smart meters every 15 min–1 hour','Critical Peak Pricing (CPP): 3–5x normal rate on crisis days (10–15 days/year)','Real-time pricing (RTP): Price = actual wholesale market cost each hour','India: BEE ToD guidelines for large consumers — sub-metering mandatory'],
+      formula:'Price elasticity = %ΔQ / %ΔP (demand response to price)\nPeak:Off-peak ratio: 2:1 to 4:1 typically\nConsumer savings = Σ (shifted load × price differential)' },
+    { icon:'🔀', name:'Multi-Utility Exchange Model',
+      brief:'Utilities ke beech excess power trade karo — ek ki off-peak doosre ki peak hai. Grid cooperation = efficiency.',
+      points:['Different utilities have different peak times — trade when one has surplus','Indian Grid: One Nation One Grid — 5 regional grids interconnected since 2013','IEX (Indian Energy Exchange): Real-time electricity market trading platform','Pumped hydro arbitrage: Buy cheap (off-peak) → store → sell during peak','Benefit: No need to start inefficient peaking plants — buy from surplus utility'],
+      formula:'Net benefit = Market price × kWh traded - Wheeling charges\nArbitrage: Buy @ off-peak rate, sell @ peak rate\nRenewable: Solar surplus Gujarat → share with UP' },
+    { icon:'🏷️', name:'Load Priority Technique',
+      brief:'Sab loads equal nahi. Hospital power gaya = life risk. Water heater gaya = no problem for 1 hour!',
+      points:['Priority 1 — Critical: Hospitals, ICU, data centers, life support — NEVER shed','Priority 2 — Essential: Industrial processes, transport — shed briefly only','Priority 3 — Important: Commercial, offices — can shed for short periods','Priority 4 — Deferrable: Water heaters, EV chargers, pool pumps — shed freely','SCADA-based: Automated shedding by priority during grid emergency'],
+      formula:'Shedding order: P4 first → P3 → P2 → P1 NEVER\nIf MW available < MW demanded:\nShed (Demanded - Available) MW starting from P4' },
+    { icon:'📉', name:'Strategic Conservation', imp:true,
+      brief:'Long-term DSM — permanently reduce demand through better technology + behavior. Total consumption down!',
+      points:['BEE Star labeling: 1–5 star appliances — consumer choice drives market shift','5-star AC: 50% less energy than 1-star for same 1.5 ton cooling!','ECBC: Energy Conservation Building Code — new buildings must comply','UJALA scheme: 37 crore LEDs → 46 billion kWh/year saved across India!','BLDC fans: 35W vs conventional 75W — same airflow, 53% less energy'],
+      formula:'1-star AC: ~1200W, 5-star AC: ~600W (same capacity!)\nAnnual savings = (1200-600) × 1500 hrs = 900 kWh/yr per AC\nAt ₹8/kWh: ₹7200/yr per AC replaced\n50M ACs in India → ₹36,000 crore/yr potential!' },
+    { icon:'📣', name:'Socioeconomic Awareness Programs',
+      brief:'Behavioral change ke bina technology akele kafi nahi. People ko samjhao — voluntary conservation!',
+      points:['School programs: Children learn → habits go home → family saves energy','BEE media campaigns: TV, radio, social media — celebrity endorsements','Community: Resident welfare associations, colony-level saving competitions','Incentive programs: Cash rebates, bill discounts for efficient appliance buyers','Corporate: Green certifications, energy awards → organizations compete'],
+      formula:'Behavior change: 5–15% voluntary savings possible\nInformation + Incentive + Easy action = Maximum change\nEnergy literacy = kWh awareness + tariff + conservation habits' }
+  ],
+  examQs:[
+    {s:'★★', q:'Peak Clipping, Valley Filling, Peak Shifting — neat load curve diagrams ke saath explain karo. (Guaranteed!)'},
+    {s:'★★', q:'DSM kya hai? Concept, benefits aur techniques detail mein.'},
+    {s:'★★', q:'Time-of-Day pricing models — dynamic pricing vs static ToD explain karo.'},
+    {s:'★', q:'Load priority technique — grid emergency mein load management mein kaise use hota hai?'},
+    {s:'★', q:'Strategic conservation aur energy efficient equipment under DSM.'},
+    {s:'★', q:'Multi-utility exchange model aur socioeconomic awareness programs explain karo.'}
+  ]
+}
+];
+
+function buildSection(u){
+  const topicsHtml = u.topics.map((t,i)=>{
+    const imp = t.imp ? `<span class="tile-imp">★ IMP</span>` : '';
+    const pts = t.points.map(p=>`<div class="kp">${p}</div>`).join('');
+    const formula = t.formula ? `<div class="formula-block"><div class="formula-head">▸ Formula / Key Data</div><pre class="formula-code">${t.formula}</pre></div>` : '';
+    return `<div class="topic-tile" id="tile-${u.id}-${i}" onclick="toggleTile('tile-${u.id}-${i}')">
+      <div class="tile-arrow">▼</div>
+      <div class="tile-top">
+        <span class="tile-icon">${t.icon}</span>
+        <div class="tile-name">${t.name} ${imp}</div>
+      </div>
+      <div class="tile-brief">${t.brief}</div>
+      <div class="tile-detail">
+        <div class="detail-head">▸ Key Points</div>
+        <div class="kp-list">${pts}</div>
+        ${formula}
+      </div>
+    </div>`;
+  }).join('');
+
+  const examHtml = u.examQs.map(q=>`<div class="eq"><span class="eq-stars">${q.s}</span><span>${q.q}</span></div>`).join('');
+
+  return `<section class="unit-section reveal" id="${u.id}">
+    <div class="sec-inner">
+      <div class="unit-label-row reveal">
+        <div class="unit-big-num">${u.num}</div>
+        <div class="unit-meta">
+          <div class="unit-tag">Unit ${u.num}</div>
+          <div class="unit-title">${u.title}</div>
+          <div class="unit-desc">${u.desc}</div>
+        </div>
+      </div>
+      <div class="topics-grid reveal">${topicsHtml}</div>
+      <div class="exam-box reveal">
+        <div class="exam-box-title">🎯 Expected Exam Questions</div>
+        <div class="exam-qs-grid">${examHtml}</div>
+      </div>
+    </div>
+  </section>`;
+}
+
+document.getElementById('app').innerHTML = DATA.map(buildSection).join('');
+
+function toggleTile(id){
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+// Scroll reveal
+const ro = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target); } });
+},{threshold:0.06});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// Nav active + lazy images
+const navLinks = document.querySelectorAll('.nav-link');
+const unitIds = DATA.map(u=>u.id);
+function updateNav(){
+  const mid = window.innerHeight / 2;
+  let cur = unitIds[0];
+  unitIds.forEach(id=>{
+    const s = document.getElementById(id);
+    if(s){
+      const rect = s.getBoundingClientRect();
+      if(rect.top <= mid) cur = id;
+    }
+  });
+  navLinks.forEach(l=>l.classList.toggle('active', l.getAttribute('href') === '#'+cur));
+}
+window.addEventListener('scroll', updateNav);
+window.addEventListener('resize', updateNav);
+updateNav();
+// Lazy-load images for better performance
+try{ document.querySelectorAll('img').forEach(img=>{ img.loading = 'lazy'; }); }catch(e){}
+
+
+// Search
+const allTopics = [];
+DATA.forEach(u=>{
+  u.topics.forEach(t=>{
+    allTopics.push({...t, unitLabel:`Unit ${u.num}: ${u.title}`, unitId:u.id});
+  });
+});
+
+const inp = document.getElementById('searchInput');
+const res = document.getElementById('searchResults');
+inp.addEventListener('input',()=>{
+  const q = inp.value.trim().toLowerCase();
+  if(!q){ res.style.display='none'; return; }
+  const matches = allTopics.filter(t=>(t.name+t.brief+t.points.join(' ')+(t.formula||'')).toLowerCase().includes(q));
+  if(!matches.length){
+    res.innerHTML=`<div class="no-results">No topics found for "${inp.value}"</div>`;
+  } else {
+    res.innerHTML = matches.map(t=>`
+      <div class="search-result-item" onclick="scrollToUnit('${t.unitId}'); res.style.display='none'; inp.value='';">
+        <span class="sri-icon">${t.icon}</span>
+        <div class="sri-info">
+          <div class="sri-unit">${t.unitLabel}</div>
+          <div class="sri-name">${t.name}</div>
+          <div class="sri-brief">${t.brief.slice(0,90)}...</div>
+        </div>
+      </div>`).join('');
+  }
+  res.style.display='block';
+});
+document.addEventListener('click',e=>{ if(!inp.contains(e.target)&&!res.contains(e.target)) res.style.display='none'; });
+
+function scrollToUnit(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+</script>
+</body>
+</html>
